@@ -1,0 +1,4 @@
+[submodule "hardware"]
+	path = hardware
+	url = https://github.com/jcapinha/daisy-breadboard.git
+	branch = main

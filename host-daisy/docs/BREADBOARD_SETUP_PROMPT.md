@@ -11,8 +11,8 @@ You are helping me wire a Daisy Seed 3 breadboard so firmware `breadboard-led` i
 - Daisy Seed 3 on a breadboard, USB-C power.
 - Existing button: Seed D15 (physical pin 22) with internal pull-up, other side to GND (pin 40). Pin 21 next to D15 is analog 3V3. The button must not go there.
 - Existing LED: Seed D24 (physical pin 31) through a series resistor 330 Ω to 1 kΩ to the LED, cathode to GND (pin 40). Leave this wired. Firmware uses it as a gate lamp (on only while a note is held).
-- New screen: 0.96" 128x64 OLED, 4-pin I2C, labels GND, VDD, SCK, SDA. SCK is the I2C clock (same as SCL). VDD is 3.3 V. Default address 0x3C. Driver in firmware is SSD1306.
-- TRRS 3.5 mm breakout for headphones (pads TIP, RING1, RING2, SLEEVE), two 10 µF electrolytic caps, two 100 Ω resistors. Line-level into headphones is quiet. This is not a headphone amp. Do not use the TDA2822 speaker board. Canonical jack wiring: [`BOM.md`](../BOM.md) (Headphone path).
+- New screen: 0.96" 128x64 OLED, 4-pin I2C, labels GND, VDD, SCK, SDA. SCK is the I2C clock (same as SCL). VDD is 3.3 V. Default address 0x3C. Driver in firmware is SSD1306. The screen sits upside down on the breadboard on purpose; follow the labels, not the position.
+- TRRS 3.5 mm breakout for headphones (pads TIP, RING1, RING2, SLEEVE), two 10 µF electrolytic caps (no series resistors: they made the volume too low). Line-level into headphones is quiet. This is not a headphone amp. Do not use the TDA2822 speaker board. Canonical jack wiring: [`BOM.md`](../BOM.md) (Headphone path).
 
 Repo pinout drawing: `daisy-seed-3-pinout-diagram.png` at the repo root. Firmware comments in `host-daisy/src/bin/breadboard_led.rs` match this table. Parts list and on-board tracking: [`host-daisy/BOM.md`](../BOM.md).
 
@@ -32,8 +32,8 @@ Keep:
 
 TRRS jack (new). Tie AGND pin 20 to DGND pin 40 first. Cap stripe toward the jack:
 
-- Seed Audio Out 1, physical pin 18 -> 10 µF -> 100 Ω -> TIP
-- Seed Audio Out 2, physical pin 19 -> 10 µF -> 100 Ω -> RING1
+- Seed Audio Out 1, physical pin 18 -> 10 µF -> TIP
+- Seed Audio Out 2, physical pin 19 -> 10 µF -> RING1
 - Seed AGND, physical pin 20 -> RING2
 - SLEEVE also to AGND pin 20 (on the board now; needed if one ear is silent)
 
@@ -87,7 +87,7 @@ No Hello, board otherwise alive:
 
 No sound, Hello works:
 
-- TIP through cap and 100 Ω to pin 18, RING1 the same to pin 19, RING2 to AGND pin 20. Try SLEEVE to AGND if one ear is silent.
+- TIP through cap to pin 18, RING1 the same to pin 19, RING2 to AGND pin 20. Try SLEEVE to AGND if one ear is silent.
 - First-press and post-`random` volume is 1.0. Line-out into headphones still sounds quiet.
 
 LED never blinks on press:
