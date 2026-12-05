@@ -16,10 +16,9 @@ Edit the **On board** column as you add or remove parts. `[x]` means it is on th
 | [x] | 1 | Momentary push button | Tactile | D15 (pin 22) to GND (pin 40). Firmware pull-up. Do not use pin 21 (analog 3V3). | `audio-probe`, `breadboard-led` |
 | [x] | 1 | LED | 3 mm or 5 mm | D24 (pin 31) → series resistor → LED anode; cathode → GND (pin 40) | `audio-probe`, `breadboard-led` |
 | [x] | 1 | Resistor (LED) | 330 Ω–1 kΩ | In series with the LED | `audio-probe`, `breadboard-led` |
-| [x] | 1 | 0.96" OLED | 128×64, 4-pin I2C (GND, VDD, SCK, SDA). SSD1306, address 0x3C. Not 7-pin SPI. | GND → pin 40; VDD → **3V3 digital pin 38** (not pin 21); SCK → D11 (pin 12); SDA → D12 (pin 13) | `breadboard-led` |
+| [x] | 1 | 0.96" OLED | 128×64, 4-pin I2C (GND, VDD, SCK, SDA). SSD1306, address 0x3C. Not 7-pin SPI. | GND → pin 40; VDD → **3V3 digital pin 38** (not pin 21); SCK → D11 (pin 12); SDA → D12 (pin 13). Mounted upside down on the breadboard on purpose; the pin order above is the module's own label order. | `breadboard-led` |
 | [x] | 1 | TRRS 3.5 mm jack breakout | Pads TIP, RING1, RING2, SLEEVE. Accepts normal 3-pole headphones. | See [Headphone path](#headphone-path-trrs) | `audio-probe`, `breadboard-led`, `bench-play` |
-| [x] | 2 | Electrolytic capacitor | 10 µF. Stripe (minus) toward the jack. | Pin 18 → cap → 100 Ω → TIP; pin 19 → cap → 100 Ω → RING1 | `audio-probe`, `breadboard-led`, `bench-play` |
-| [x] | 2 | Resistor | 100 Ω | After each cap, toward the jack | `audio-probe`, `breadboard-led`, `bench-play` |
+| [x] | 2 | Electrolytic capacitor | 10 µF. Stripe (minus) toward the jack. | Pin 18 → cap → TIP; pin 19 → cap → RING1. No series resistor (see [Headphone path](#headphone-path-trrs)). | `audio-probe`, `breadboard-led`, `bench-play` |
 | [x] | 1 | AGND ↔ DGND jumper | Required by the Seed datasheet | AGND pin 20 → GND pin 40 | `audio-probe`, `breadboard-led`, `bench-play` |
 | [x] | 1 | SLEEVE → AGND jumper | Headphone sleeve return | SLEEVE → AGND pin 20 | `audio-probe`, `breadboard-led`, `bench-play` |
 | [x] | 2 | WH148 pot, B10K | Linear 10 kΩ. Bench cutoff and resonance, from the stock kit. Not the full panel. | Outer pins to pin 21 (3V3 analog) and pin 20 (AGND). See [`docs/filter-pots.md`](docs/filter-pots.md). | `bench-play`, `breadboard-led` |
@@ -33,18 +32,18 @@ OLED modules usually already have I2C pull-ups. Do not add extra ones unless the
 
 Line-level from the codec into headphones. Quiet is expected. This is **not** a headphone amplifier. Firmware copies the same mono mix to both codec channels.
 
-Capacitor stripe points toward the jack.
+Capacitor stripe points toward the jack. The 100 Ω series resistors that used to sit after each cap were removed on purpose: with them the volume was too low.
 
 ```text
-Audio Out 1 (pin 18) → 10 µF → 100 Ω → TIP      (left)
-Audio Out 2 (pin 19) → 10 µF → 100 Ω → RING1    (right)
+Audio Out 1 (pin 18) → 10 µF → TIP      (left)
+Audio Out 2 (pin 19) → 10 µF → RING1    (right)
 AGND (pin 20)        → RING2                    (ground)
 SLEEVE               → AGND (pin 20)            (on the board now)
 ```
 
 Use AGND (pin 20) for the headphone ground, not pin 40 alone, once the AGND–DGND tie is in place.
 
-If one ear is silent, confirm SLEEVE is also on AGND. If both ears are silent, recheck pin 18/19, cap polarity, the 100 Ω resistors, and RING2.
+If one ear is silent, confirm SLEEVE is also on AGND. If both ears are silent, recheck pin 18/19, cap polarity, and RING2.
 
 Do not feed 5 V or pin 21 into the jack. Keep expensive headphones off this jack the first time you try a new flash. `breadboard-led` uses volume 1.0; `audio-probe` uses the volumes in that binary.
 
@@ -135,7 +134,6 @@ Use this when restocking the current breadboard.
 - [x] 0.96" I2C OLED (SSD1306, 4-pin) ×1
 - [x] TRRS 3.5 mm breakout ×1
 - [x] 10 µF electrolytic ×2
-- [x] 100 Ω resistor ×2
 - [x] AGND–DGND jumper
 - [x] SLEEVE–AGND jumper
 - [x] WH148 B10K pot ×2 (bench cutoff and resonance)

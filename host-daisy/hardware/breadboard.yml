@@ -49,20 +49,10 @@ connectors:
     subtype: 10 µF
     pinlabels: ["+ (from codec)", "− (to jack)"]
 
-  R_L:
-    type: Resistor
-    subtype: 100 Ω
-    pinlabels: [in, out]
-
   C_R:
     type: Electrolytic capacitor
     subtype: 10 µF
     pinlabels: ["+ (from codec)", "− (to jack)"]
-
-  R_R:
-    type: Resistor
-    subtype: 100 Ω
-    pinlabels: [in, out]
 
   JACK:
     type: TRRS 3.5 mm breakout
@@ -125,12 +115,7 @@ cables:
     length: 0.1
     gauge: 0.14 mm2
     colors: [WH]
-  W_L_CAP_RES:
-    wirecount: 1
-    length: 0.1
-    gauge: 0.14 mm2
-    colors: [WH]
-  W_L_RES_JACK:
+  W_L_CAP_JACK:
     wirecount: 1
     length: 0.1
     gauge: 0.14 mm2
@@ -140,12 +125,7 @@ cables:
     length: 0.1
     gauge: 0.14 mm2
     colors: [WH]
-  W_R_CAP_RES:
-    wirecount: 1
-    length: 0.1
-    gauge: 0.14 mm2
-    colors: [WH]
-  W_R_RES_JACK:
+  W_R_CAP_JACK:
     wirecount: 1
     length: 0.1
     gauge: 0.14 mm2
@@ -210,32 +190,24 @@ connections:
     - W_AGND_DGND: [1]
     - SEED: ["40 GND"]
 
-  # Headphone path — left (TIP): pin 18 → 10 µF → 100 Ω → TIP
+  # Headphone path — left (TIP): pin 18 → 10 µF → TIP (no series resistor)
   -
     - SEED: ["18 Audio Out 1"]
     - W_L_CODEC: [1]
     - C_L: ["+ (from codec)"]
   -
     - C_L: ["− (to jack)"]
-    - W_L_CAP_RES: [1]
-    - R_L: [in]
-  -
-    - R_L: [out]
-    - W_L_RES_JACK: [1]
+    - W_L_CAP_JACK: [1]
     - JACK: [TIP]
 
-  # Headphone path — right (RING1): pin 19 → 10 µF → 100 Ω → RING1
+  # Headphone path — right (RING1): pin 19 → 10 µF → RING1 (no series resistor)
   -
     - SEED: ["19 Audio Out 2"]
     - W_R_CODEC: [1]
     - C_R: ["+ (from codec)"]
   -
     - C_R: ["− (to jack)"]
-    - W_R_CAP_RES: [1]
-    - R_R: [in]
-  -
-    - R_R: [out]
-    - W_R_RES_JACK: [1]
+    - W_R_CAP_JACK: [1]
     - JACK: [RING1]
 
   # Headphone grounds

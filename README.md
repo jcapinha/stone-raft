@@ -12,6 +12,24 @@ A portable Daisy Seed 3 synthesizer written in Rust as a personal first Rust pro
 
 
 
+## Breadboard hardware
+
+The breadboard is shared with 100-solitudes and seeing-pedal. Its Fritzing sketch and custom parts live in [daisy-breadboard](https://github.com/jcapinha/daisy-breadboard), included here as a git submodule at [`hardware/`](hardware). Open `hardware/fritzing/stone-raft-breadboard.fzz` in Fritzing to see the current wiring.
+
+Clone with the submodule:
+
+```bash
+git clone --recursive https://github.com/jcapinha/stone-raft.git
+```
+
+In an existing clone (or if `hardware/` is empty):
+
+```bash
+git submodule update --init
+```
+
+When the breadboard changes, update the sketch inside `hardware/`, commit and push there, then commit the new `hardware` pointer here. In the other projects, run `git submodule update --remote hardware` and commit the pointer. Details: [`hardware/README.md`](hardware/README.md).
+
 ## Laptop hosts
 
 
@@ -233,7 +251,7 @@ Before either flash command, hold BOOT, press and release RESET, then release BO
 
 `breadboard-led` runs the synth engine through the Seed 3 codec, plus a 0.96" I2C OLED and the breadboard button/LED. Instruction cache on, data cache **off** (unlike `audio-probe`). Boot flashes the LED three times. OLED uses blocking I2C at 400 kHz with a 200 ms timeout so a missing screen cannot freeze the button. Hello is drawn, stays for 3 seconds, then the screen sleeps, all before audio starts. After that the Seed does not talk to the OLED. Audio uses the daisy-embassy Seed 3 callback. The first button press loops C4, E4, G4 (1 s gate, 2 s rest, then 2 s before the next loop) at volume 1.0. A press during that loop applies `random` and starts the loop again, still at volume 1.0. Cutoff and resonance follow the two bench pots the whole time, including over a random patch. The LED follows each 1 s gate. A continuous rapid blink means audio stopped after an interface error and the board needs a reset.
 
-Audio is line-level on Audio Out 1 and 2 (pins 18 and 19) and AGND (pin 20). Firmware copies the mono mix to both codec channels. A TRRS breakout plus 10 µF caps and 100 Ω resistors can drive headphones. OLED power is 3.3 V digital (pin 38) and GND (pin 40). The pots use analog 3.3 V on pin 21. The OLED and the button do not.
+Audio is line-level on Audio Out 1 and 2 (pins 18 and 19) and AGND (pin 20). Firmware copies the mono mix to both codec channels. A TRRS breakout plus 10 µF caps (no series resistors) can drive headphones. OLED power is 3.3 V digital (pin 38) and GND (pin 40). The pots use analog 3.3 V on pin 21. The OLED and the button do not.
 
 Wiring walkthrough for another agent: [`host-daisy/docs/BREADBOARD_SETUP_PROMPT.md`](host-daisy/docs/BREADBOARD_SETUP_PROMPT.md). Parts, TRRS wiring, and stock: [`host-daisy/BOM.md`](host-daisy/BOM.md).
 
